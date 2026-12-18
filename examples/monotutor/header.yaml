@@ -1,0 +1,24 @@
+---
+title: "Diseño de los apoyos y de la barra de un monotutor de rodilla"
+subtitle: "Guía de diseño paso a paso: apoyos, cierres, barras y uniones"
+author: "Asignatura de Exoesqueletos"
+date: "11 de diciembre de 2026"
+lang: es-ES
+fontsize: 11pt
+geometry: margin=22mm
+colorlinks: true
+toc: false
+csl: resources/csl/chicago-author-date-16th-edition.csl
+bibliography: resources/bibliography/referencias.bib
+reference-section-title: Referencias
+figureTitle: Figura
+tableTitle: Tabla
+
+figPrefix:
+  - "Figura"
+  - "Figuras"
+
+tblPrefix:
+  - "Tabla"
+  - "Tablas"
+...

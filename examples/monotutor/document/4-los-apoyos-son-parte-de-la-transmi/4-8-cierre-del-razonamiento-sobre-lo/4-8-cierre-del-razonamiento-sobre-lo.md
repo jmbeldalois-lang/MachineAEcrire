@@ -1,0 +1,3 @@
+La secuencia para diseñar es: elegir zonas anatómicas y camino de cargas; definir contactos y cierres; comprobar alineamiento durante el movimiento; caracterizar la rigidez alrededor del ajuste; y revisar presión, cizalladura y migración en esas condiciones. Ningún paso se sustituye por apretar más una correa.
+
+Un arnés de descarga de peso corporal permite ilustrar la importancia del camino de cargas: cumple otra función y transmite cargas hacia la pelvis siguiendo un recorrido diferente al del monotutor. No se copia su geometría ni se presupone que la barra de rodilla soporte todo el peso. Evitar una zona anatómica conflictiva elimina una vía concreta de carga, pero no garantiza por sí solo ausencia de riesgo en las restantes zonas de contacto.

@@ -1,0 +1,3 @@
+«Se selecciona provisionalmente la pletina 24 × 6 mm, con h = 50 mm y a = 160 mm, porque la sección intacta cumple los límites del ejercicio: 32,98 MPa y 0,79° por rama. Cada resultante de apoyo es de 50 N. Se dibujan cuatro brazaletes con cierre anterior y una unión de dos tornillos separados 30 mm, cuya demanda nominal es 266,7 N por tornillo. La comprobación de la orejeta y los datos del tornillo siguen pendientes. El caso dinámico D se utiliza como objetivo de rigidez de interfaz y no como un resultado experimental obtenido por el CAD».
+
+Esta conclusión distingue qué está resuelto y qué datos faltan sin convertir el diseño preliminar en una validación completa.

@@ -1,0 +1,1 @@
+Para concretar el ejemplo, diseña una unión entre la pletina y una orejeta de montaje. Se idealiza un grupo de dos tornillos cuyos ejes son mediolaterales; el momento M_y actúa alrededor de esos ejes y se resiste mediante fuerzas cortantes opuestas en el plano de unión. Si tu momento abre las caras de la unión, debes incluir tracción y separación: el modelo siguiente ya no basta.

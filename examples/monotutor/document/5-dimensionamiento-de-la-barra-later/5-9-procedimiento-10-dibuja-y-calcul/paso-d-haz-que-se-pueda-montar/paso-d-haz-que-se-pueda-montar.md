@@ -1,0 +1,3 @@
+Dibuja cabeza, tuerca, arandelas y espacio de herramienta. Elige la longitud después de sumar espesores y consultar el tornillo y la tuerca reales. No ocultes tornillos bajo el acolchado sin resolver acceso, protección y sustitución. Define cómo se evita el aflojamiento; no inventes un par de apriete sin conocer los elementos de unión y sus condiciones.
+
+**Decisión de referencia:** conserva inicialmente el patrón de dos tornillos de 4 mm separados 30 mm y la pletina de 6 mm. Si falta espacio, rediseña la orejeta o el patrón y repite F = M/s. No reduzcas s manteniendo sin cambio la fuerza de 266,7 N.

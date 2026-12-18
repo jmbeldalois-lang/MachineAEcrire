@@ -1,0 +1,3 @@
+Inmovilizar una articulación y acompañar su movimiento plantean exigencias diferentes. Un apoyo que mantiene una postura puede resultar insuficiente cuando debe conservar su posición relativa y transmitir cargas durante una flexión repetida. Por eso hay que verificar el montaje en movimiento, además de observarlo en reposo.
+
+La comparación no define dos categorías excluyentes: una órtesis también puede asistir o permitir movimiento, y un exoesqueleto puede limitarlo. La diferencia útil para el diseño es la **función encomendada**: mantener una posición, guiar una trayectoria, transmitir un momento o descargar una parte del peso. Cada función requiere un camino de cargas y unas comprobaciones propias.
