@@ -1,0 +1,58 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+use mae_core::Project;
+use std::sync::Mutex;
+use tauri::{AppHandle, State};
+use tauri_plugin_dialog::DialogExt;
+
+type Active = Mutex<Option<Project>>;
+
+#[tauri::command]
+async fn choose(
+    app: AppHandle,
+    state: State<'_, Active>,
+    name: Option<String>,
+) -> Result<Option<serde_json::Value>, String> {
+    let title = if name.is_some() {
+        "Elegir carpeta contenedora"
+    } else {
+        "Abrir carpeta del proyecto"
+    };
+    let Some(dir) = app.dialog().file().set_title(title).blocking_pick_folder() else {
+        return Ok(None);
+    };
+    let path = dir.into_path().map_err(|e| e.to_string())?;
+    let p = match name {
+        Some(n) => mae_core::create(&path, &n)?,
+        None => mae_core::open(&path)?,
+    };
+    let data = serde_json::to_value(&p).map_err(|e| e.to_string())?;
+    *state.lock().unwrap() = Some(p);
+    Ok(Some(data))
+}
+#[tauri::command]
+fn fragment(state: State<Active>, path: String) -> Result<String, String> {
+    state
+        .lock()
+        .unwrap()
+        .as_ref()
+        .ok_or("Sin proyecto")?
+        .text(&path)
+}
+#[tauri::command]
+fn image(state: State<Active>, path: String) -> Result<tauri::ipc::Response, String> {
+    state
+        .lock()
+        .unwrap()
+        .as_ref()
+        .ok_or("Sin proyecto")?
+        .image(&path)
+        .map(tauri::ipc::Response::new)
+}
+fn main() {
+    tauri::Builder::default()
+        .manage(Active::default())
+        .plugin(tauri_plugin_dialog::init())
+        .invoke_handler(tauri::generate_handler![choose, fragment, image])
+        .run(tauri::generate_context!())
+        .expect("Error al iniciar Machine à Écrire");
+}
