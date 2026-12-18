@@ -1,0 +1,11 @@
+1. **Orienta la pletina.** La dimensión b = 24 mm queda en dirección anteroposterior y t en dirección mediolateral. En el CAD muestra una sección con sus ejes, como en la figura 8. No dibujes una pletina de canto y uses los momentos de área de la orientación contraria.
+2. **Calcula propiedades en una sola unidad.** Si trabajas en N y mm, usa E = 69000 N/mm² y G = 26000 N/mm², momentos en N·mm y áreas en mm². Si trabajas en SI, convierte todos los momentos de área a m⁴. No mezcles ambos sistemas.
+3. **Comprueba flexión biaxial.** Para 24 × 6 mm, la contribución de 8 N·m alrededor de y es 13,89 MPa y la de 2 N·m alrededor de x también es 13,89 MPa. La suma conservadora es 27,78 MPa. Para 24 × 4 mm, las contribuciones son 20,83 y 31,25 MPa: la dirección débil ya tiene un efecto importante.
+4. **Comprueba torsión.** Usa J y el coeficiente de cortante de la sección rectangular, no el momento polar. Las figuras 7 y 8 definen el tramo y la sección que estás calculando. La pletina de 4 mm gira 2,52° y la de 6 mm 0,79° por rama bajo la torsión conservadora del ejemplo.
+5. **Calcula los dos márgenes del ejercicio.** Para la de 6 mm, 60/32,98 = 1,82 en la envolvente equivalente y 1/0,79 = 1,27 en giro torsional. Ambos deben ser mayores que uno. Estos cocientes son márgenes frente a criterios del ejercicio, no factores de seguridad de una ortesis completa.
+6. **Decide según lo que falla.** Si falla flexión alrededor de x, aumentar t es más eficaz que aumentar solo b. Si falla torsión, aumentar t o estudiar una sección cerrada puede ser más útil. Si solo falla masa, no adelgaces antes de revisar qué caso resistente gobierna.
+7. **Vuelve a colocarla en el ensamblaje.** La sección elegida debe permitir las separaciones y los taladros previstos. Una sección aceptable aislada puede dejar de serlo en una unión o en un cambio de geometría.
+
+**Elección de referencia:** la pletina 24 × 6 mm es el punto de partida que supera los dos criterios de sección intacta. La de 24 × 4 mm se mantiene como comparación para explicar por qué la selección no puede hacerse solo por masa o flexión sagital.
+
+**Si eliges otra geometría:** utiliza propiedades y fórmulas correspondientes a esa sección. Un tubo rectangular no utiliza los coeficientes de una pletina maciza. Una barra curva tampoco queda validada por conservar la misma área de sección.

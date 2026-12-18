@@ -1,0 +1,8 @@
+1. **¿Por qué reforzar la barra apenas mejora A?** Su deformabilidad es pequeña frente a las de ambas interfaces. Calcular las tres contribuciones $1/K_i$ para demostrarlo.
+2. **¿Por qué duplicar c reduce el ancho de banda?** El par viscoso ideal requerido crece, pero la rigidez transmisora no cambia; $f_c$ es inversamente proporcional a $c$.
+3. **¿Basta con un acolchado más rígido?** No se puede inferir del modelo. Hay que comprobar forma, área, presión, deslizamiento y rigidez del conjunto bajo el mismo ajuste.
+4. **¿Puede sumarse directamente el factor cuatro de la tesis?** No. Allí cambia la topología de restricciones de su modelo. Para rodilla hay que derivar la nueva geometría y conservar su movilidad. No se incorpora una barra rígida que cruce y anule la articulación.
+5. **¿Este H es la curva de supresión de temblor de la tesis?** No. Es transmisión de un par de referencia; la respuesta articular completa exigiría además la dinámica del miembro y del mecanismo.
+6. **¿La interfaz lineal sigue siendo válida para el momento estático de 8 N m?** No necesariamente. Por ejemplo, $8/40=0.20\,\mathrm{rad}$ implica unos $11.5^\circ$ de deformación angular en el muslo: obliga a revisar la aproximación de pequeños movimientos y la rigidez tangente. El ensayo sinusoidal de 2° tiene un nivel de carga distinto.
+
+El archivo `calcular_monotutor.m` realiza las cuentas estructurales, genera las gráficas y exporta tablas CSV. Utilízalo para modificar parámetros y estudiar sus efectos. Comprueba un caso a mano y explica las consecuencias de cada cambio; la interpretación de las hipótesis forma parte del ejercicio.
