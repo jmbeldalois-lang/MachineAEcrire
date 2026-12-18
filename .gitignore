@@ -1,5 +1,47 @@
-node_modules/
-dist/
+# Rust, Cargo y Tauri
 target/
 src-tauri/gen/
+
+# Node, Vite y TypeScript
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Objetos y bibliotecas fuera de los directorios de compilación
+*.o
+*.obj
+*.lo
+*.a
+*.lib
+*.rlib
+*.rmeta
+*.so
+*.so.*
+*.dll
+*.dylib
+*.node
+*.wasm
+*.bc
+
+# Símbolos de depuración y enlazado incremental
+*.pdb
+*.dSYM/
+*.ilk
+*.exp
+*.dwo
+
+# Ejecutables e instaladores
+/machine-a-ecrire
+*.exe
+*.out
+*.AppImage
+*.deb
+*.rpm
+*.msi
+*.msix
+
+# Cachés de Python y sesión de R
+__pycache__/
+*.pyc
 .Rhistory
