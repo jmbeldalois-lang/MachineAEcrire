@@ -43,3 +43,12 @@ npm run tauri build -- --no-bundle
 La última orden compila el ejecutable en `target/release/` sin generar instaladores. Las pruebas del núcleo incluyen la reconstrucción exacta de Monotutor tras normalizar los saltos de línea.
 
 [Documentación](docs/README.md) · [Formato de proyecto](docs/FILE-FORMAT.md) · [Ejemplo](examples/monotutor/)
+
+## Ejecutables de prueba
+
+En GitHub, abre **Actions → Desktop**, selecciona una ejecución correcta de la rama y busca **Artifacts**. Con la sesión iniciada puedes descargar el ZIP de tu sistema durante 14 días. Descomprímelo antes de ejecutar la aplicación.
+
+- Windows x64 requiere WebView2. El ejecutable de prueba no lleva firma digital.
+- Linux x64 se compila en Ubuntu 24.04 y necesita WebKitGTK 4.1 y GTK 3. Tras extraerlo, ejecuta `chmod +x machine-a-ecrire` y luego `./machine-a-ecrire` en la carpeta de descarga.
+
+Los ejecutables abren proyectos del disco. Para probar Monotutor utiliza la carpeta de tu copia del repositorio.
