@@ -48,11 +48,41 @@ fn image(state: State<Active>, path: String) -> Result<tauri::ipc::Response, Str
         .image(&path)
         .map(tauri::ipc::Response::new)
 }
+#[tauri::command]
+fn save(state: State<Active>, path: String, original: String, text: String) -> Result<(), String> {
+    state
+        .lock()
+        .unwrap()
+        .as_ref()
+        .ok_or("Sin proyecto")?
+        .save(&path, &original, &text)
+}
+#[tauri::command]
+fn draft(state: State<Active>, name: String, text: String) -> Result<serde_json::Value, String> {
+    let mut guard = state.lock().unwrap();
+    let p = guard.as_mut().ok_or("Sin proyecto")?;
+    let path = p.draft(&name, &text)?;
+    Ok(serde_json::json!({"raw":p.raw,"path":path}))
+}
+#[tauri::command]
+fn move_draft(
+    state: State<Active>,
+    path: String,
+    original: String,
+    name: Option<String>,
+) -> Result<serde_json::Value, String> {
+    let mut guard = state.lock().unwrap();
+    let p = guard.as_mut().ok_or("Sin proyecto")?;
+    let next = p.move_draft(&path, &original, name.as_deref())?;
+    Ok(serde_json::json!({"raw":p.raw,"path":next}))
+}
 fn main() {
     tauri::Builder::default()
         .manage(Active::default())
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![choose, fragment, image])
+        .invoke_handler(tauri::generate_handler![
+            choose, fragment, image, save, draft, move_draft
+        ])
         .run(tauri::generate_context!())
         .expect("Error al iniciar Machine à Écrire");
 }

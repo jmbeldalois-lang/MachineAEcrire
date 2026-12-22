@@ -204,3 +204,70 @@ th {
   background: #ffe4d6;
   color: #813815;
 }
+.shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+main.with-raw:not([hidden]) {
+  grid-template-columns: clamp(205px, 23vw, 320px) minmax(0, 1fr) clamp(
+      175px,
+      19vw,
+      265px
+    );
+}
+.raw {
+  border-left: 1px solid #dedfd6;
+  background: #f4f3ed;
+}
+.raw h4 {
+  margin-top: 5px;
+}
+.raw p {
+  line-height: 1.55;
+  color: #546a5f;
+  padding: 0 12px;
+}
+.raw .primary {
+  margin-bottom: 16px;
+}
+.tools {
+  margin-top: 18px;
+  border-top: 1px solid #d5d9cc;
+  padding-top: 12px;
+}
+nav,
+footer {
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 12px;
+}
+footer span {
+  padding: 5px;
+}
+nav button,
+footer button {
+  padding: 8px;
+}
+.editor .cm-editor {
+  font: 16px/1.65 monospace;
+  background: #fffefa;
+  min-height: 42vh;
+}
+.editor .cm-content {
+  padding: 16px;
+  caret-color: #194f39;
+}
+.editor .cm-editor.cm-focused {
+  outline: 1px solid #abc8b9;
+}
+.editor strong {
+  font-family: inherit;
+}
+article h1 {
+  overflow-wrap: anywhere;
+}
+[role="alert"] button {
+  text-decoration: underline;
+}

@@ -1,3 +1,4 @@
+mod editing;
 use serde::{Deserialize, Serialize};
 use serde_yaml_ng::{self as yaml, Value};
 use std::{
@@ -11,6 +12,7 @@ pub struct Project {
     pub title: String,
     pub header: String,
     pub tree: Vec<Node>,
+    pub raw: Vec<Node>,
     pub issues: Vec<String>,
     #[serde(skip)]
     root: PathBuf,
@@ -107,6 +109,7 @@ pub fn open(dir: &Path) -> Result<Project, String> {
         header,
         root,
         tree: vec![],
+        raw: vec![],
         issues: vec![],
         files: HashSet::new(),
     };
@@ -127,11 +130,14 @@ pub fn open(dir: &Path) -> Result<Project, String> {
         }
     }
     p.tree = p.section("document", 0).children.unwrap();
+    if let Err(e) = p.scan_raw() {
+        p.issues.push(e);
+    }
     Ok(p)
 }
 impl Project {
     pub fn text(&self, path: &str) -> Result<String, String> {
-        if !self.files.contains(path) {
+        if !self.files.contains(path) && !self.raw.iter().any(|n| n.path == path) {
             return Err("Fragmento fuera del índice".into());
         }
         read(&self.root, path)
