@@ -1,8 +1,8 @@
 # Machine à Écrire
 
-Versión 0.1 · Explorador de proyectos Markdown para Linux y Windows.
+Versión 0.2 · Editor de proyectos Markdown para Linux y Windows.
 
-Abre una carpeta de escritura, revisa su estructura y lee un fragmento cada vez. La vista de lectura presenta tablas, fórmulas e imágenes locales PNG, JPEG y WebP de `resources/images/`. «Ver Markdown» muestra el original. La lectura no ejecuta Pandoc. Las citas y extensiones de Pandoc pueden verse como texto.
+Abre una carpeta de escritura, revisa su estructura y lee un fragmento cada vez. La vista de lectura presenta tablas, fórmulas e imágenes locales PNG, JPEG y WebP de `resources/images/`. «Editar Markdown» abre el original en CodeMirror 6. La lectura no ejecuta Pandoc. Las citas y extensiones de Pandoc pueden verse como texto.
 
 ## Ejecutar desde el código
 
@@ -24,12 +24,18 @@ La primera compilación descarga dependencias y puede tardar varios minutos. Usa
 
 ## Probar la aplicación
 
-1. Pulsa **Abrir proyecto** y elige `examples/monotutor`, la carpeta que contiene `header.yaml`.
-2. Comprueba que hay 65 textos. Despliega un capítulo y navega con Anterior y Siguiente. Alterna la lectura y el Markdown. Consulta la cabecera y el informe de validación.
-3. Pulsa **Nuevo proyecto**, escribe un nombre y elige la carpeta que lo contendrá. Si ese nombre existe se rechaza la operación. El nuevo proyecto tendrá una cabecera y un índice vacío.
-4. Para incorporar contenido en esta versión, crea un archivo UTF-8 `document/nota.md` con un editor externo y escribe `contents: [nota.md]` en el índice vacío `document/index.yaml`. Vuelve a abrir la carpeta.
+1. Pulsa **Abrir proyecto** y elige una copia de `examples/monotutor`. Cambiar un texto modifica el archivo real al guardarlo.
+2. Comprueba los 65 fragmentos. Despliega un capítulo y pulsa **Editar Markdown**. Escribe y alterna con **Lectura** para comprobar el resultado. La cabecera YAML sigue siendo de consulta.
+3. En **Textos libres**, pulsa **Nuevo texto**. Escribe un nombre y empieza a redactar. El archivo se crea en `raw/` incluso si esa carpeta falta. Puedes plegar el panel con el botón lateral.
+4. Espera al indicador **Guardado** o pulsa **Ctrl+S**. Cierra y vuelve a abrir el proyecto para comprobar el contenido. El contador aproxima las palabras separadas por espacios en el Markdown del fragmento activo.
+5. Puedes renombrar un texto libre o enviarlo a la papelera. Para restaurarlo, copia su archivo de `.machine-a-ecrire/trash/` a `raw/` con un nombre disponible y vuelve a abrir el proyecto.
+6. **Nuevo proyecto** crea una carpeta nueva con sus índices iniciales. Los textos libres quedan fuera de la publicación. La asignación a capítulos y la reorganización de los índices se reservan para la 0.3.
 
-La versión 0.1 permite crear proyectos y consultar documentos en modo de solo lectura. Comprueba la cabecera, los índices, las rutas de los fragmentos y la existencia de bibliografías y estilos declarados. Los errores en una rama se muestran sin reparar los originales. La edición integrada, las operaciones con borradores y la exportación desde la interfaz se incorporarán en [fases posteriores](docs/ROADMAP.md).
+## Guardado y conflictos
+
+Tras 850 ms sin teclear, al navegar y al solicitar el cierre normal, la aplicación comprueba el contenido original antes de reemplazarlo mediante un archivo temporal en la misma carpeta. Si otro programa modificó el texto desde que lo abriste, el guardado se detiene. **Guardar copia** crea otro Markdown en `raw/` con tu versión. Si el proyecto entero está bloqueado, conserva el texto en un editor externo o corrige los permisos y pulsa **Reintentar**. Los cambios pendientes están en memoria. Un cierre forzado o una recarga de la ventana puede perderlos.
+
+Para reproducir el conflicto, abre un texto libre, modifícalo externamente y después escribe en el editor de Machine à Écrire. Comprueba que se muestran las opciones de recuperación y que el archivo externo permanece intacto.
 
 ## Verificación
 
